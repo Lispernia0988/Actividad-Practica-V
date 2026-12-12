@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenida</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <h1>¡Bienvenido!</h1>
+
+        <p>Has iniciado sesión correctamente.</p>
+
+        <button onclick="cerrarSesion()">
+            Cerrar sesión
+        </button>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        const supabaseClient = window.supabase.createClient(
+            "https://hypxybgvxvpwfqflijty.supabase.co",
+            "sb_publishable_x6A2XiGzM9F2Qlk9xwBUvA_UK3HoJJz"
+        );
+
+        async function cerrarSesion() {
+            await supabaseClient.auth.signOut();
+            window.location.href = "index.html";
+        }
+
+        async function verificarSesion() {
+            const { data } = await supabaseClient.auth.getSession();
+
+            if (!data.session) {
+                window.location.href = "index.html";
+            }
+        }
+
+        verificarSesion();
+    </script>
+
+</body>
+</html>
